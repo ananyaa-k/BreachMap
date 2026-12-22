@@ -43,6 +43,14 @@ The frontend lives in `frontend/` (Vite + React). Run it with `npm install && np
 
 ### Running the Tests
 
+Unit tests (no server or external tools needed):
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest tests -v
+```
+
 `backend/test_scan.py` is a manual end-to-end check. Start the backend first, then run:
 
 ```bash

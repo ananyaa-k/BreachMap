@@ -17,6 +17,8 @@ jobs:
         run: pip install -r backend/requirements.txt
       - name: Compile check
         run: python -m py_compile backend/*.py
+      - name: Unit tests
+        run: pytest backend/tests -v
       - name: Bandit (report only)
         # Non-blocking for now: existing findings are reviewed before enforcing.
         continue-on-error: true
