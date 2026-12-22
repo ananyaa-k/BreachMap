@@ -20,18 +20,39 @@ Every finding is:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/breachmap.git
-cd breachmap
+git clone https://github.com/ananyaa-k/BreachMap.git
+cd BreachMap
 
-# Install Python analysis tools
-pip install bandit semgrep
-
-# Install PHP analysis tools
-composer require --dev phpstan/phpstan vimeo/psalm
-
-# Run BreachMap scan
-bash breachmap.sh --target ./src --output ./reports
+# Start the backend API (from the backend folder)
+cd backend
+pip install -r requirements.txt
+cp .env.example .env          # add your GROQ_API_KEY
+uvicorn main:app --reload     # API runs on http://127.0.0.1:8000
 ```
+
+Then, in another terminal, send a code sample to the API:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/scan/code \
+  -F "code=import hashlib
+hashlib.md5(b'x')" \
+  -F "language=python"
+```
+
+The frontend lives in `frontend/` (Vite + React). Run it with `npm install && npm run dev`.
+
+### Running the Tests
+
+`backend/test_scan.py` is a manual end-to-end check. Start the backend first, then run:
+
+```bash
+cd backend
+python test_scan.py
+```
+
+It exits with status 0 only if all expected vulnerability patterns are detected.
+
+> **Note:** `breachmap.sh` is not part of this repository. Earlier versions of this README referenced it.
 
 ---
 
@@ -194,7 +215,13 @@ Before running BreachMap, ensure the following are in place:
 | 🟢 Low | 0.1 – 3.9 | Best effort — address in backlog |
 | ⚪ Info | N/A | Advisory only — no immediate action required |
 
---
+---
+
+## ⚠️ Limitations
+
+- Findings are produced by a mix of static tools and an LLM-assisted classifier. Treat them as leads for review, not confirmed vulnerabilities.
+- The OWASP and CVSS mappings are heuristic. They have not been validated against a benchmark.
+- Logic flaws and business-rule issues need manual review. The tool cannot detect them reliably.
 
 ---
 
